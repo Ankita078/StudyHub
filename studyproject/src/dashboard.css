@@ -1,0 +1,523 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===========================
+   GLOBAL
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+    background: #000413;
+    color: #F8F5E9;
+    overflow-x: hidden;
+
+}
+
+section {
+    padding: 5vh;
+}
+
+
+.section-heading {
+
+    text-align: center;
+    margin-bottom: 60px;
+
+}
+
+.section-heading h2 {
+
+    font-family: 'Cinzel', serif;
+    font-size: 48px;
+    color: #D4AF37;
+    margin-bottom: 15px;
+
+}
+
+.section-heading p {
+
+    color: #cfcfcf;
+    font-size: 18px;
+
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 70px;
+
+    background: rgba(1, 4, 31, 0.85);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(212, 175, 55, .2);
+
+    z-index: 1000;
+
+}
+
+.logo h2 {
+
+    font-family: 'Cinzel', serif;
+    color: #D4AF37;
+
+}
+
+.nav-links {
+
+    display: flex;
+    list-style: none;
+    gap: 35px;
+
+}
+
+.nav-links a {
+
+    color: #F8F5E9;
+    text-decoration: none;
+    transition: .3s;
+
+}
+
+.nav-links a:hover {
+
+    color: #D4AF37;
+
+}
+
+.nav-buttons {
+
+    display: flex;
+    gap: 15px;
+
+}
+
+.nav-buttons a {
+
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    transition: .3s;
+    font-weight: 600;
+
+}
+
+.nav-buttons a:first-child {
+
+    border: 2px solid #D4AF37;
+    color: #D4AF37;
+
+}
+
+.nav-buttons a:last-child {
+
+    background: #740001;
+    color: white;
+
+}
+
+.nav-buttons a:hover {
+
+    transform: translateY(-3px);
+
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero {
+
+    min-height: 70vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    background:
+
+        url("C:\Users\ANKITA JHA\Desktop\studyprojectfinal\studyproject\src\assets\castlefinal.avif");
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+    padding: 80px 20px;
+    margin: 80px 20px 15px;
+
+}
+
+.hero-content {
+
+    max-width: 900px;
+
+}
+
+.hero h1 {
+
+    font-family: 'Cinzel', serif;
+    font-size: 100px;
+    color: #D4AF37;
+
+    margin-bottom: 25px;
+
+}
+
+.hero p {
+
+    font-size: 22px;
+    line-height: 1.8;
+
+    color: #F8F5E9;
+
+}
+
+.hero-buttons {
+
+    margin-top: 45px;
+
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+}
+
+.hero-buttons button {
+
+    padding: 16px 38px;
+
+    border: none;
+    border-radius: 35px;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    transition: .3s;
+
+}
+
+.hero-buttons button:first-child {
+
+    background: #D4AF37;
+    color: black;
+
+}
+
+.hero-buttons button:last-child {
+
+    background: #740001;
+    color: white;
+
+}
+
+.hero-buttons button:hover {
+
+    transform: translateY(-5px);
+
+}
+
+/* ===========================
+   WIZARD CHAMBER
+=========================== */
+
+.image {
+    background-size: cover;
+    margin: 10px 20px 20px 20px;
+
+    background:
+
+        url("image/backgroundimage.png");
+
+
+
+}
+
+/* section {
+    padding-top: 30px 20px;
+} */
+
+.section-heading h2 {
+    font-size: 100px;
+
+}
+
+.section-heading p {
+    font-size: 40px;
+}
+
+.profile-card {
+
+    max-width: 950px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 40px;
+
+    padding: 35px;
+
+    background: #111;
+
+    border: 1px solid rgba(212, 175, 55, .25);
+
+    border-radius: 20px;
+
+}
+
+.avatar {
+
+    width: 140px;
+    height: 140px;
+
+    border-radius: 50%;
+
+    background: #222;
+
+    border: 3px solid #D4AF37;
+
+    flex-shrink: 0;
+
+}
+
+.profile-info h3 {
+
+    font-size: 32px;
+
+    margin-bottom: 15px;
+
+}
+
+.profile-info p {
+
+    margin: 8px 0;
+
+    color: #ddd;
+
+}
+
+/* ===========================
+   EXPLORE
+=========================== */
+
+.explore-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 35px;
+
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 180px 180px 20px 20px;
+
+    height: 500px;
+}
+
+.imageforexplore {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 1;
+
+}
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(transparent 40%,
+            rgba(0, 0, 0, .9));
+
+    z-index: 2;
+
+}
+
+.card-content {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    z-index: 3;
+
+    padding: 0 20px;
+
+}
+
+.card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: #D4AF37;
+
+}
+
+.card h3 {
+
+    font-family: 'Cinzel', serif;
+
+    color: #D4AF37;
+
+    margin-bottom: 20px;
+
+}
+
+.card p {
+
+    color: #ccc;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+}
+
+.card button {
+
+    background: #D4AF37;
+
+    border: none;
+
+    padding: 12px 28px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+}
+
+/* ===========================
+   FEATURES
+=========================== */
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+.feature-card {
+
+    background: #111;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    border: 1px solid rgba(212, 175, 55, .2);
+
+}
+
+/* ===========================
+   REVIEWS
+=========================== */
+
+.review-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+.review-card {
+
+    background: #111;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(212, 175, 55, .2);
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    padding: 60px;
+
+    text-align: center;
+
+    background: #050505;
+
+    border-top: 1px solid rgba(212, 175, 55, .2);
+
+}
+
+footer h3 {
+
+    font-family: 'Cinzel', serif;
+
+    color: #D4AF37;
+
+    margin-bottom: 15px;
+
+}
