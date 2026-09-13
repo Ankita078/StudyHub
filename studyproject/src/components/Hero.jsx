@@ -1,4 +1,8 @@
+import { useNavigate } from "react-router-dom";
+
 function Hero() {
+
+    const navigate = useNavigate();
 
     return (
         <section id="hero" className="hero">
@@ -14,9 +18,19 @@ function Hero() {
 
                 <div className="hero-buttons">
 
-                    <button>Enter Hogwarts</button>
+                    <button
+                        type="button"
+                        onClick={() => navigate("/join-room")}
+                    >
+                        Enter Hogwarts
+                    </button>
 
-                    <button>Receive Your Letter</button>
+                    <button
+                        type="button"
+                        onClick={() => navigate("/signup")}
+                    >
+                        Receive Your Letter
+                    </button>
 
                 </div>
 

@@ -124,10 +124,15 @@
    GRYFFINDOR - PROFILE
 ========================================= */
 
+/* ================= PROFILE SECTION ================= */
+
 .house-page.gryffindor .profile-section {
     padding: 80px 7%;
     background: #1a0505;
 }
+
+
+/* ================= PROFILE CARD ================= */
 
 .house-page.gryffindor .profile-card {
     max-width: 1100px;
@@ -154,11 +159,13 @@
 }
 
 
-/* LEFT */
+/* ================= LEFT ================= */
 
 .house-page.gryffindor .profile-left {
     flex: 1;
+    min-width: 0;
 }
+
 
 .house-page.gryffindor .profile-left h2 {
     font-family: 'Cinzel', serif;
@@ -171,18 +178,21 @@
 }
 
 
-/* STATS */
+/* ================= STATS ================= */
 
 .house-page.gryffindor .stats {
     display: grid;
 
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     gap: 18px;
+
+    width: 100%;
 }
 
+
 .house-page.gryffindor .stat {
-    padding: 18px;
+    padding: 18px 12px;
 
     background: rgba(10, 0, 0, 0.45);
 
@@ -191,7 +201,10 @@
     border-radius: 14px;
 
     text-align: center;
+
+    min-width: 0;
 }
+
 
 .house-page.gryffindor .stat h4 {
     color: #d4af37;
@@ -201,6 +214,7 @@
     margin-bottom: 8px;
 }
 
+
 .house-page.gryffindor .stat p {
     color: #ffffff;
 
@@ -209,13 +223,16 @@
     font-weight: 600;
 
     margin: 0;
+
+    white-space: nowrap;
 }
 
 
-/* RIGHT IMAGE */
+/* ================= RIGHT IMAGE ================= */
 
 .house-page.gryffindor .profile-right {
     width: 330px;
+
     height: 230px;
 
     flex-shrink: 0;
@@ -227,8 +244,10 @@
     border: 1px solid rgba(212, 175, 55, 0.3);
 }
 
+
 .house-page.gryffindor .profile-right img {
     width: 100%;
+
     height: 100%;
 
     display: block;
@@ -237,7 +256,36 @@
 }
 
 
-/* TABLET */
+/* ================= TABLET ================= */
+
+@media (max-width: 1100px) {
+
+    .house-page.gryffindor .profile-card {
+        gap: 25px;
+        padding: 30px;
+    }
+
+    .house-page.gryffindor .profile-right {
+        width: 280px;
+        height: 210px;
+    }
+
+    .house-page.gryffindor .stats {
+        gap: 12px;
+    }
+
+    .house-page.gryffindor .stat {
+        padding: 16px 8px;
+    }
+
+    .house-page.gryffindor .stat p {
+        font-size: 18px;
+    }
+
+}
+
+
+/* ================= MOBILE / SMALL SCREEN ================= */
 
 @media (max-width: 900px) {
 
@@ -247,15 +295,18 @@
         align-items: stretch;
     }
 
+    .house-page.gryffindor .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .house-page.gryffindor .profile-right {
         width: 100%;
+
         height: 280px;
     }
 
 }
 
-
-/* MOBILE */
 
 @media (max-width: 600px) {
 
@@ -271,21 +322,26 @@
         grid-template-columns: 1fr;
     }
 
+    .house-page.gryffindor .profile-right {
+        height: 220px;
+    }
+
 }
 
-
 /* =========================================
-   JOURNEY
+   GRYFFINDOR - CHOOSE YOUR JOURNEY
 ========================================= */
 
 .house-page.gryffindor .journey {
     padding: 90px 7%;
 
-    background: #120202;
+    background: #160303;
 
     text-align: center;
 }
 
+
+/* JOURNEY TITLE */
 
 .house-page.gryffindor .journey>h2 {
     font-family: 'Cinzel', serif;
@@ -302,6 +358,8 @@
 }
 
 
+/* JOURNEY GRID */
+
 .house-page.gryffindor .journey-grid {
     max-width: 1250px;
 
@@ -315,12 +373,15 @@
 }
 
 
+/* JOURNEY CARD */
+
 .house-page.gryffindor .journey-card {
     min-height: 330px;
 
     padding: 30px;
 
     display: flex;
+
     flex-direction: column;
 
     justify-content: space-between;
@@ -345,11 +406,14 @@
     border-color: #d4af37;
 
     box-shadow:
-        0 15px 35px rgba(180, 0, 0, 0.25);
+        0 15px 35px rgba(212, 175, 55, 0.18);
 }
 
 
+/* CARD TOP */
+
 .house-page.gryffindor .journey-card .card-top {
+
     display: flex;
 
     align-items: center;
@@ -358,9 +422,12 @@
 }
 
 
+/* CARD ICON */
+
 .house-page.gryffindor .journey-card .card-icon {
-    width: 90px;
-    height: 90px;
+
+    width: 110px;
+    height: 110px;
 
     flex-shrink: 0;
 
@@ -370,19 +437,26 @@
 
     border: 2px solid #d4af37;
 
-    background: #250404;
+    background: #210303;
 }
 
 
 .house-page.gryffindor .journey-card .card-icon img {
+
     width: 100%;
     height: 100%;
 
     object-fit: cover;
+
+    object-position: center;
+
+    display: block;
 }
 
+/* CARD CONTENT */
 
 .house-page.gryffindor .journey-card .card-content {
+
     position: static;
 
     width: auto;
@@ -393,7 +467,10 @@
 }
 
 
+/* CARD TITLE */
+
 .house-page.gryffindor .journey-card .card-content h3 {
+
     font-family: 'Cinzel', serif;
 
     font-size: 22px;
@@ -406,7 +483,10 @@
 }
 
 
+/* CARD DESCRIPTION */
+
 .house-page.gryffindor .journey-card .card-content p {
+
     font-size: 15px;
 
     line-height: 1.6;
@@ -417,7 +497,10 @@
 }
 
 
+/* BUTTON */
+
 .house-page.gryffindor .journey-card>button {
+
     width: 100%;
 
     margin-top: 30px;
@@ -443,18 +526,59 @@
 
 
 .house-page.gryffindor .journey-card>button:hover {
+
     background: #a00000;
 
     transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 18px rgba(160, 0, 0, 0.25);
 }
 
 
 /* =========================================
-   ACTIVE ROOMS
+   RESPONSIVE
 ========================================= */
 
-.house-page.gryffindor .rooms {
-    padding: 90px 7%;
+@media (max-width: 950px) {
+
+    .house-page.gryffindor .journey-grid {
+
+        grid-template-columns: 1fr;
+
+        max-width: 600px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .house-page.gryffindor .journey {
+
+        padding: 70px 20px;
+    }
+
+    .house-page.gryffindor .journey>h2 {
+
+        font-size: 38px;
+
+        margin-bottom: 40px;
+    }
+
+    .house-page.gryffindor .journey-card {
+
+        padding: 25px;
+    }
+
+}
+
+/* =========================================
+   GRYFFINDOR - HOUSE ACTIONS
+========================================= */
+
+.house-page.gryffindor .house-actions {
+    padding: 90px 7% 110px;
 
     background: #160303;
 
@@ -462,18 +586,40 @@
 }
 
 
-.house-page.gryffindor .rooms>h2 {
-    font-family: 'Cinzel', serif;
+/* ================= HEADING ================= */
 
-    font-size: clamp(38px, 5vw, 60px);
-
-    color: #d4af37;
-
+.house-page.gryffindor .house-actions-heading {
     margin-bottom: 60px;
 }
 
 
-.house-page.gryffindor .rooms-grid {
+.house-page.gryffindor .house-actions-heading h2 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(38px, 5vw, 60px);
+
+    line-height: 1.2;
+
+    color: #d4af37;
+
+    margin: 0 0 15px;
+
+    letter-spacing: 2px;
+}
+
+
+.house-page.gryffindor .house-actions-heading p {
+    color: #e0cfcf;
+
+    font-size: 16px;
+
+    margin: 0;
+}
+
+
+/* ================= GRID ================= */
+
+.house-page.gryffindor .house-actions-grid {
     max-width: 1250px;
 
     margin: 0 auto;
@@ -486,10 +632,22 @@
 }
 
 
-.house-page.gryffindor .room-card {
-    padding: 32px;
+/* ================= ACTION CARD ================= */
 
-    text-align: left;
+.house-page.gryffindor .house-action-card {
+    min-height: 350px;
+
+    padding: 35px 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    text-align: center;
 
     background: linear-gradient(145deg,
             #4a0808,
@@ -503,44 +661,75 @@
 }
 
 
-.house-page.gryffindor .room-card:hover {
-    transform: translateY(-6px);
+.house-page.gryffindor .house-action-card:hover {
+    transform: translateY(-8px);
 
     border-color: #d4af37;
+
+    box-shadow:
+        0 15px 35px rgba(212, 175, 55, 0.15);
 }
 
 
-.house-page.gryffindor .room-card h3 {
+/* ================= ICON ================= */
+
+.house-page.gryffindor .house-action-icon {
+    width: 82px;
+
+    height: 82px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 25px;
+
+    border-radius: 50%;
+
+    background: #210303;
+
+    border: 2px solid #d4af37;
+
+    font-size: 40px;
+}
+
+
+/* ================= TITLE ================= */
+
+.house-page.gryffindor .house-action-card h3 {
     font-family: 'Cinzel', serif;
 
-    font-size: 23px;
+    font-size: 24px;
 
     color: #ffffff;
 
-    margin-bottom: 22px;
+    margin: 0 0 15px;
 }
 
 
-.house-page.gryffindor .room-card p {
+/* ================= DESCRIPTION ================= */
+
+.house-page.gryffindor .house-action-card p {
+    max-width: 340px;
+
     color: #e0cfcf;
 
     font-size: 15px;
 
     line-height: 1.7;
 
-    margin: 8px 0;
+    margin: 0 0 30px;
 }
 
 
-.house-page.gryffindor .room-card strong {
-    color: #d4af37;
-}
+/* ================= MAIN BUTTON ================= */
 
-
-.house-page.gryffindor .room-card button {
+.house-page.gryffindor .house-action-card>button {
     width: 100%;
 
-    margin-top: 22px;
+    margin-top: auto;
 
     padding: 13px 20px;
 
@@ -552,6 +741,8 @@
 
     color: white;
 
+    font-family: 'Poppins', sans-serif;
+
     font-size: 15px;
 
     font-weight: 600;
@@ -562,10 +753,117 @@
 }
 
 
-.house-page.gryffindor .room-card button:hover {
+.house-page.gryffindor .house-action-card>button:hover {
     background: #a00000;
 
     transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 18px rgba(160, 0, 0, 0.25);
+}
+
+
+/* ================= ASSIGNMENT BUTTONS ================= */
+
+.house-page.gryffindor .assignment-buttons {
+    width: 100%;
+
+    margin-top: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+.house-page.gryffindor .assignment-buttons button {
+    width: 100%;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #740001;
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.house-page.gryffindor .assignment-buttons button:hover {
+    background: #a00000;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 15px rgba(160, 0, 0, 0.20);
+}
+
+
+/* ================= SECONDARY BUTTON ================= */
+
+.house-page.gryffindor .assignment-buttons .secondary-action-btn {
+
+    background: transparent;
+
+    border: 1px solid #d4af37;
+
+    color: #d4af37;
+}
+
+
+.house-page.gryffindor .assignment-buttons .secondary-action-btn:hover {
+
+    background: rgba(212, 175, 55, 0.10);
+
+    color: #ffffff;
+
+    border-color: #d4af37;
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 950px) {
+
+    .house-page.gryffindor .house-actions-grid {
+        grid-template-columns: 1fr;
+
+        max-width: 600px;
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+    .house-page.gryffindor .house-actions {
+        padding: 70px 20px;
+    }
+
+    .house-page.gryffindor .house-actions-heading h2 {
+        font-size: 38px;
+    }
+
+    .house-page.gryffindor .house-action-card {
+        padding: 30px 25px;
+    }
+
 }
 
 

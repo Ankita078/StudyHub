@@ -1,0 +1,773 @@
+/* =====================================================
+   PRIVATE ROOM
+   ===================================================== */
+
+.private-room {
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.private-room-header {
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+
+.private-room-content {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto 55px;
+}
+
+
+/* =====================================================
+   LIVE VIDEO
+   ===================================================== */
+
+.private-video-section {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.private-video {
+    width: 100%;
+    height: 410px;
+
+    background: #080f18;
+
+    border: 1px solid rgba(212, 175, 55, 0.55);
+
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        inset 0 0 25px rgba(212, 175, 55, 0.03);
+}
+
+
+/*
+   LiveStream ko hero ke andar properly fit karna
+*/
+
+.private-video>* {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =====================================================
+   POMODORO
+   ===================================================== */
+
+.private-pomodoro {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 22px;
+
+    margin-bottom: 18px;
+
+    background: rgba(7, 15, 24, 0.96);
+
+    border: 1px solid rgba(212, 175, 55, 0.38);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Pomodoro heading */
+
+.pomodoro-title {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+}
+
+.pomodoro-title span {
+    font-size: 17px;
+}
+
+.pomodoro-title h3 {
+    margin: 0;
+
+    color: #f1dfb0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 17px;
+
+    font-weight: 500;
+}
+
+
+/* Main Pomodoro row */
+
+.pomodoro-content {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+}
+
+
+/* Duration */
+
+.pomodoro-options {
+    display: flex;
+
+    border: 1px solid rgba(212, 175, 55, 0.45);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.pomodoro-options button {
+    border: none;
+
+    background: transparent;
+
+    color: #ddd;
+
+    padding: 7px 19px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.pomodoro-options button:hover {
+    color: #f1dfb0;
+}
+
+.pomodoro-options button.active {
+    background: #d4af37;
+
+    color: #111;
+
+    font-weight: 600;
+}
+
+
+/* Timer */
+
+.pomodoro-timer {
+    min-width: 100px;
+
+    color: #f5f0e5;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 32px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    letter-spacing: 1px;
+}
+
+
+/* Timer buttons */
+
+.pomodoro-buttons {
+    display: flex;
+
+    gap: 8px;
+}
+
+.pomodoro-buttons button {
+    padding: 8px 17px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.pomodoro-start {
+    background: #d4af37;
+
+    color: #111;
+
+    border: 1px solid #d4af37;
+
+    font-weight: 600;
+}
+
+.pomodoro-start:hover {
+    background: #e2c45b;
+}
+
+.pomodoro-reset {
+    background: transparent;
+
+    color: #ddd;
+
+    border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.pomodoro-reset:hover {
+    border-color: #d4af37;
+
+    color: #f1dfb0;
+}
+
+
+/* =====================================================
+   BOTTOM GRID
+   ===================================================== */
+
+.private-bottom-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+
+/* =====================================================
+   CARDS
+   ===================================================== */
+
+.private-card {
+    background: rgba(7, 15, 24, 0.96);
+
+    border: 1px solid rgba(212, 175, 55, 0.32);
+
+    border-radius: 14px;
+
+    padding: 19px;
+
+    box-sizing: border-box;
+
+    min-height: 280px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =====================================================
+   CARD HEADINGS
+   ===================================================== */
+
+.private-card-heading {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+.private-card-heading>div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.card-heading-icon {
+    font-size: 20px;
+}
+
+.private-card-heading h3 {
+    margin: 0;
+
+    color: #f1dfb0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 21px;
+
+    font-weight: 500;
+}
+
+.task-count {
+    color: #bcae8b;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   TASK LIST
+   ===================================================== */
+
+.task-list {
+    max-height: 170px;
+
+    overflow-y: auto;
+}
+
+
+/* individual task */
+
+.focus-task {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 2px;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.07);
+}
+
+.focus-task:last-child {
+    border-bottom: none;
+}
+
+
+/* checkbox */
+
+.task-check {
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(212, 175, 55, 0.55);
+
+    background: transparent;
+
+    color: #111;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.task-check.completed {
+    background: #d4af37;
+
+    border-color: #d4af37;
+}
+
+
+/* task text */
+
+.task-text {
+    flex: 1;
+
+    color: #ddd;
+
+    font-size: 14px;
+}
+
+.completed-text {
+    color: #777;
+
+    text-decoration: line-through;
+}
+
+
+/* delete */
+
+.delete-task {
+    background: transparent;
+
+    border: none;
+
+    color: #777;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    padding: 4px;
+
+    opacity: 0.75;
+
+    transition: 0.2s ease;
+}
+
+.delete-task:hover {
+    color: #d4af37;
+
+    opacity: 1;
+}
+
+
+/* =====================================================
+   ADD TASK
+   ===================================================== */
+
+.add-task-box {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 13px;
+}
+
+.add-task-box input {
+    flex: 1;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding: 9px 11px;
+
+    background: #080f18;
+
+    border: 1px solid rgba(212, 175, 55, 0.25);
+
+    border-radius: 7px;
+
+    color: #eee;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 13px;
+}
+
+.add-task-box input::placeholder {
+    color: #777;
+}
+
+.add-task-box input:focus {
+    border-color: rgba(212, 175, 55, 0.65);
+}
+
+.add-task-box button {
+    padding: 8px 16px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #d4af37;
+
+    color: #111;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    font-size: 12px;
+}
+
+.add-task-box button:hover {
+    background: #e2c45b;
+}
+
+
+/* =====================================================
+   QUICK NOTES
+   ===================================================== */
+
+.notes-card {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.notes-card textarea {
+    flex: 1;
+
+    width: 100%;
+
+    min-height: 175px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    padding: 12px;
+
+    background: #080f18;
+
+    color: #eee;
+
+    border: 1px solid rgba(212, 175, 55, 0.25);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 13px;
+}
+
+.notes-card textarea::placeholder {
+    color: #777;
+}
+
+.notes-card textarea:focus {
+    border-color: rgba(212, 175, 55, 0.65);
+}
+
+
+/* Notes footer */
+
+.notes-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+.notes-saved {
+    color: #d4af37;
+
+    font-size: 12px;
+}
+
+.save-notes-btn {
+    padding: 8px 17px;
+
+    background: #d4af37;
+
+    color: #111;
+
+    border: none;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    font-size: 12px;
+}
+
+.save-notes-btn:hover {
+    background: #e2c45b;
+}
+
+
+/* =====================================================
+   REMOVE OLD PRIVATE ROOM CONTROLS
+   ===================================================== */
+
+.private-room .room-controls {
+    display: none !important;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+    .private-room-content {
+        width: 94%;
+    }
+
+
+    .private-video {
+        height: 300px;
+    }
+
+
+    .pomodoro-content {
+        flex-wrap: wrap;
+
+        gap: 10px;
+    }
+
+
+    .private-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .private-video {
+        height: 240px;
+
+        border-radius: 12px;
+    }
+
+
+    .private-pomodoro {
+        padding: 12px;
+    }
+
+
+    .pomodoro-content {
+        gap: 8px;
+    }
+
+
+    .pomodoro-timer {
+        font-size: 27px;
+
+        min-width: 80px;
+    }
+
+
+    .pomodoro-options button {
+        padding: 6px 12px;
+    }
+
+
+    .pomodoro-buttons button {
+        padding: 7px 11px;
+    }
+
+
+    .private-card {
+        padding: 15px;
+    }
+
+
+    .private-card-heading h3 {
+        font-size: 18px;
+    }
+
+}
+
+/* =====================================================
+   PRIVATE ROOM - SPACE FIX
+   ===================================================== */
+
+/* Header ko compact karo */
+.private-room .room-header {
+    padding-top: 35px !important;
+    padding-bottom: 20px !important;
+    margin-bottom: 0 !important;
+    min-height: auto !important;
+}
+
+
+/* Header title thoda compact */
+.private-room .room-header h1 {
+    margin-top: 8px !important;
+    margin-bottom: 12px !important;
+    font-size: clamp(48px, 5vw, 72px) !important;
+    line-height: 1.05 !important;
+}
+
+
+/* Description */
+.private-room .room-description {
+    margin-bottom: 0 !important;
+}
+
+
+/* Private badge ko vertically center rakho */
+.private-room .room-status {
+    margin-top: 10px !important;
+}
+
+
+/* Main content immediately start ho */
+.private-room .private-room-content {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+
+/* Video ko upar lao */
+.private-room .private-video-section {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+}
+
+
+/* Video thoda compact */
+.private-room .private-video {
+    height: 390px !important;
+}
+
+
+/* =====================================================
+   DESKTOP - EVEN TIGHTER
+   ===================================================== */
+
+@media (min-width: 1000px) {
+
+    .private-room .room-header {
+        padding-top: 30px !important;
+        padding-bottom: 15px !important;
+    }
+
+    .private-room .room-header h1 {
+        font-size: 68px !important;
+    }
+
+    .private-room .private-video {
+        height: 390px !important;
+    }
+
+}
+
+/* =========================================
+   PRIVATE ROOM VIDEO CONTROLS
+   Remove Mic + Leave only
+   ========================================= */
+
+.private-room .video-controls .video-control-btn:first-child {
+    display: none !important;
+}
+
+.private-room .video-controls .leave-btn {
+    display: none !important;
+}

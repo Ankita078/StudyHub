@@ -1,0 +1,862 @@
+/* =========================================
+   LEADERBOARD PAGE
+========================================= */
+
+.leaderboard-page {
+    min-height: 100vh;
+    background: #06101d;
+    color: #f5f1e8;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.leaderboard-navbar {
+    height: 72px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #071321;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.leaderboard-logo {
+    cursor: pointer;
+
+    color: #d4af37;
+
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.leaderboard-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.leaderboard-user {
+    color: #c8ced6;
+    font-size: 14px;
+    margin-right: 12px;
+}
+
+.leaderboard-nav-btn {
+    padding: 9px 17px;
+
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 7px;
+
+    background: transparent;
+    color: #d9dde2;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.leaderboard-nav-btn:hover {
+    background: rgba(212, 175, 55, 0.08);
+    border-color: rgba(212, 175, 55, 0.55);
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.leaderboard-header {
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 75px 20px 45px;
+
+    text-align: center;
+}
+
+.leaderboard-eyebrow {
+    margin: 0 0 14px;
+
+    color: #8d98a5;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.leaderboard-header h1 {
+    margin: 0;
+
+    color: #d4af37;
+
+    font-family: 'Cinzel', Georgia, serif;
+
+    font-size: clamp(40px, 5vw, 64px);
+
+    line-height: 1.1;
+}
+
+.leaderboard-header p:last-child {
+    margin: 17px 0 0;
+
+    color: #aab3bf;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   HOUSE CHAMPIONSHIP
+========================================= */
+
+.house-championship {
+    max-width: 1100px;
+
+    margin: 0 auto 55px;
+
+    padding: 0 20px;
+}
+
+.championship-heading {
+    margin-bottom: 18px;
+}
+
+.championship-heading h2 {
+    margin: 0;
+
+    color: #e2e5e8;
+
+    font-family: 'Cinzel', Georgia, serif;
+
+    font-size: 25px;
+}
+
+.championship-heading p {
+    margin: 7px 0 0;
+
+    color: #7f8996;
+
+    font-size: 14px;
+}
+
+.winning-house {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 150px;
+
+    padding: 25px;
+
+    margin-bottom: 15px;
+
+    background:
+        linear-gradient(135deg,
+            #101e2d,
+            #0b1725);
+
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 15px;
+}
+
+.winner-info {
+    text-align: center;
+}
+
+.winner-info span {
+    color: #7f8996;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+.winner-info h1 {
+    margin: 8px 0 5px;
+
+    color: #d4af37;
+
+    font-family: 'Cinzel', Georgia, serif;
+
+    font-size: 34px;
+}
+
+.winner-info strong {
+    color: #dce0e5;
+
+    font-size: 14px;
+}
+
+.house-score-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+.house-score-card {
+    position: relative;
+
+    padding: 22px 16px;
+
+    text-align: center;
+
+    background: #0b1725;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.house-score-card:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.house-score-card.winning-house-card {
+    border-color: rgba(212, 175, 55, 0.5);
+}
+
+.house-score-mark {
+    width: 32px;
+    height: 3px;
+
+    margin: 0 auto 13px;
+
+    border-radius: 5px;
+}
+
+.house-mark-gryffindor {
+    background: #9d2020;
+}
+
+.house-mark-slytherin {
+    background: #397653;
+}
+
+.house-mark-ravenclaw {
+    background: #416f9e;
+}
+
+.house-mark-hufflepuff {
+    background: #b08a20;
+}
+
+.house-score-card h3 {
+    margin: 0 0 8px;
+
+    color: #e5e7ea;
+
+    font-family: 'Cinzel', Georgia, serif;
+
+    font-size: 17px;
+}
+
+.house-score-card strong {
+    color: #d4af37;
+
+    font-size: 14px;
+}
+
+.champion-badge {
+    display: block;
+
+    margin-top: 10px;
+
+    color: #a7adb5;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   HOUSE FILTER
+========================================= */
+
+.leaderboard-filter {
+    max-width: 1100px;
+
+    margin: 0 auto 38px;
+
+    padding: 0 20px;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.house-filter {
+    padding: 9px 17px;
+
+    background: #0b1725;
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 7px;
+
+    color: #aeb6c0;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.house-filter:hover {
+    border-color: rgba(212, 175, 55, 0.35);
+    color: #e2e4e7;
+}
+
+.house-filter.active {
+    background: #d4af37;
+
+    border-color: #d4af37;
+
+    color: #08111c;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   TOP THREE
+========================================= */
+
+.top-three {
+    max-width: 1050px;
+
+    margin: 0 auto 55px;
+
+    padding: 0 20px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.top-card {
+    padding: 26px 20px 25px;
+
+    text-align: center;
+
+    background: #0b1725;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.top-card:hover {
+    transform: translateY(-3px);
+}
+
+.rank-first {
+    border-color: rgba(212, 175, 55, 0.55);
+}
+
+.rank-second {
+    border-color: rgba(180, 180, 180, 0.35);
+}
+
+.rank-third {
+    border-color: rgba(168, 117, 69, 0.4);
+}
+
+.top-rank {
+    margin-bottom: 14px;
+
+    color: #8e98a4;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.top-avatar {
+    width: 82px;
+    height: 82px;
+
+    display: block;
+
+    margin: 0 auto;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+
+    border: 2px solid #d4af37;
+
+    background: #17283b;
+}
+
+.top-card h2 {
+    margin: 15px 0 5px;
+
+    color: #f0f1f3;
+
+    font-size: 18px;
+}
+
+.top-house {
+    margin: 0 0 15px;
+
+    color: #8994a1;
+
+    font-size: 13px;
+}
+
+.top-points {
+    color: #d4af37;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.points-label {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #737e8b;
+
+    font-size: 11px;
+}
+
+.you-badge {
+    display: inline-block;
+
+    margin-left: 7px;
+
+    padding: 3px 7px;
+
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+
+    color: #d4af37;
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   LEADERBOARD
+========================================= */
+
+.leaderboard-container {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 0 20px 75px;
+}
+
+.leaderboard-title-row {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.leaderboard-title-row h2 {
+    margin: 0;
+
+    color: #e4e6e9;
+
+    font-family: 'Cinzel', Georgia, serif;
+
+    font-size: 25px;
+}
+
+.leaderboard-title-row p {
+    margin: 6px 0 0;
+
+    color: #747f8b;
+
+    font-size: 13px;
+}
+
+.leaderboard-title-row span {
+    color: #7f8996;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   LEADERBOARD ROW
+========================================= */
+
+.leaderboard-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.leaderboard-row {
+    min-height: 72px;
+
+    display: grid;
+
+    grid-template-columns:
+        55px minmax(230px, 1fr) 150px 120px 100px;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 9px 18px;
+
+    background: #0a1624;
+
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 10px;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.leaderboard-row:hover {
+    background: #0d1a29;
+
+    border-color: rgba(212, 175, 55, 0.25);
+}
+
+.current-user-row {
+    background: #101d2c;
+
+    border-color: rgba(212, 175, 55, 0.55);
+}
+
+.rank-number {
+    color: #8d98a5;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   WIZARD
+========================================= */
+
+.wizard-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+.leaderboard-avatar {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(212, 175, 55, 0.45);
+
+    background: #17283b;
+}
+
+.wizard-info strong {
+    color: #e7e9ec;
+
+    font-size: 15px;
+}
+
+.you-text {
+    margin-left: 7px;
+
+    color: #d4af37;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   HOUSE
+========================================= */
+
+.wizard-house {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.house-gryffindor {
+    color: #c85a5a;
+}
+
+.house-slytherin {
+    color: #69a77d;
+}
+
+.house-ravenclaw {
+    color: #719bc8;
+}
+
+.house-hufflepuff {
+    color: #d1b34c;
+}
+
+
+/* =========================================
+   STUDY HOURS
+========================================= */
+
+.wizard-study-hours {
+    color: #dfe2e5;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   POINTS
+========================================= */
+
+.wizard-points {
+    color: #d4af37;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-align: right;
+}
+
+.wizard-points span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #687482;
+
+    font-size: 10px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.leaderboard-empty {
+    padding: 65px 20px;
+
+    text-align: center;
+
+    background: #0b1725;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+}
+
+.leaderboard-empty h3 {
+    margin: 0 0 8px;
+
+    color: #d4af37;
+
+    font-family: 'Cinzel', Georgia, serif;
+
+    font-size: 22px;
+}
+
+.leaderboard-empty p {
+    margin: 0;
+
+    color: #7f8996;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.leaderboard-footer {
+    padding: 25px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(212, 175, 55, 0.12);
+
+    color: #66717e;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .leaderboard-row {
+        grid-template-columns:
+            45px minmax(180px, 1fr) 120px 100px 80px;
+
+        gap: 10px;
+
+        padding: 9px 12px;
+    }
+
+    .house-score-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .leaderboard-navbar {
+        padding: 0 20px;
+    }
+
+    .leaderboard-user {
+        display: none;
+    }
+
+    .leaderboard-nav-right {
+        gap: 7px;
+    }
+
+    .leaderboard-nav-btn {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+
+    .leaderboard-header {
+        padding: 55px 20px 35px;
+    }
+
+    .leaderboard-header h1 {
+        font-size: 40px;
+    }
+
+
+    .house-championship {
+        padding: 0 15px;
+    }
+
+    .house-score-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    .top-three {
+        grid-template-columns: 1fr;
+
+        padding: 0 15px;
+    }
+
+
+    .leaderboard-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .leaderboard-title-row {
+        align-items: flex-start;
+    }
+
+
+    .leaderboard-row {
+        grid-template-columns: 42px 1fr;
+
+        gap: 8px;
+
+        padding: 13px;
+    }
+
+
+    .wizard-house {
+        grid-column: 2;
+    }
+
+
+    .wizard-study-hours {
+        grid-column: 2;
+    }
+
+
+    .wizard-points {
+        grid-column: 2;
+
+        text-align: left;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .house-score-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leaderboard-header h1 {
+        font-size: 34px;
+    }
+
+    .leaderboard-logo {
+        font-size: 20px;
+    }
+
+    .leaderboard-filter {
+        padding: 0 15px;
+    }
+
+    .house-filter {
+        flex: 1;
+        min-width: 120px;
+    }
+
+}

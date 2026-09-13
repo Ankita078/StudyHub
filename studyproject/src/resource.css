@@ -1,0 +1,711 @@
+/* =========================================================
+   STUDYHUB — RESOURCE LIBRARY
+   Dark magical academic theme
+   ========================================================= */
+
+.resources-page {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 50% 0%,
+            rgba(119, 91, 36, 0.12),
+            transparent 40%),
+        #070e18;
+
+    color: #e7dfcf;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.resources-navbar {
+    height: 68px;
+
+    padding: 0 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #060c14;
+
+    border-bottom: 1px solid #293746;
+}
+
+.resources-logo {
+    color: #d1ad51;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 22px;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+}
+
+.resources-nav-links {
+    display: flex;
+
+    gap: 8px;
+}
+
+.resources-nav-links button {
+    padding: 8px 15px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    color: #9da7b3;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.resources-nav-links button:hover {
+    color: #d1ad51;
+
+    border-color: #514528;
+
+    background: #0d1723;
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.resources-container {
+    width: min(1120px, 92%);
+
+    margin: auto;
+
+    padding: 50px 0 80px;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.resources-header {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 27px 30px;
+
+    margin-bottom: 25px;
+
+    background:
+        linear-gradient(105deg,
+            #0d1927,
+            #0a1521);
+
+    border: 1px solid #293847;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.resources-header::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: #b4923e;
+}
+
+.resources-header-icon {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #111d2b;
+
+    border: 1px solid #574a2c;
+
+    font-size: 24px;
+}
+
+.resources-header h1 {
+    margin: 0 0 6px;
+
+    color: #d5b35a;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 32px;
+
+    font-weight: 500;
+}
+
+.resources-header p {
+    margin: 0;
+
+    color: #7f8b98;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   UPLOAD BUTTON
+   ========================================================= */
+
+.upload-resource-btn {
+    margin-left: auto;
+
+    padding: 10px 17px;
+
+    background: #ad8c3d;
+
+    border: 1px solid #c4a34e;
+
+    color: #0b1118;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.upload-resource-btn:hover {
+    background: #c3a44e;
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.resource-search {
+    display: grid;
+
+    grid-template-columns: 1fr 240px 145px;
+
+    gap: 9px;
+
+    padding: 14px;
+
+    margin-bottom: 34px;
+
+    background: #0a1522;
+
+    border: 1px solid #273645;
+}
+
+.search-input-wrapper {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0 12px;
+
+    background: #07111c;
+
+    border: 1px solid #293949;
+}
+
+.search-input-wrapper span {
+    color: #8f7941;
+
+    font-size: 13px;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+
+    padding: 10px 0;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    color: #ddd6c9;
+
+    font-size: 12px;
+}
+
+.search-input-wrapper input::placeholder {
+    color: #65717f;
+}
+
+.resource-search select {
+    padding: 0 11px;
+
+    background: #07111c;
+
+    border: 1px solid #293949;
+
+    color: #aab3bd;
+
+    outline: none;
+
+    font-size: 12px;
+}
+
+.resource-search-btn {
+    background: #ad8c3d;
+
+    border: 1px solid #c3a34e;
+
+    color: #0a1118;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.resource-search-btn:hover {
+    background: #c3a44e;
+}
+
+
+/* =========================================================
+   RESULT HEADING
+   ========================================================= */
+
+.resource-result-info {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    margin-bottom: 17px;
+}
+
+.resource-result-info h2 {
+    margin: 0 0 5px;
+
+    color: #cdaa50;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 23px;
+
+    font-weight: 500;
+}
+
+.resource-result-info p {
+    margin: 0;
+
+    color: #727e8b;
+
+    font-size: 11px;
+}
+
+.resource-result-info>span {
+    color: #6e7986;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   RESOURCE GRID
+   ========================================================= */
+
+.resource-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 16px;
+}
+
+
+/* =========================================================
+   RESOURCE CARD
+   ========================================================= */
+
+.resource-card {
+    position: relative;
+
+    padding: 21px;
+
+    background:
+        linear-gradient(145deg,
+            #0c1826,
+            #09131f);
+
+    border: 1px solid #293847;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.13);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #63532d;
+}
+
+
+/* little magical mark */
+
+.resource-card::after {
+    content: "✦";
+
+    position: absolute;
+
+    top: 14px;
+    right: 15px;
+
+    color: #66552e;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   CARD TOP
+   ========================================================= */
+
+.resource-card-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.resource-category {
+    padding: 4px 8px;
+
+    background: #172737;
+
+    color: #91a7ba;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    border-radius: 2px;
+}
+
+.resource-download-count {
+    color: #6f7b88;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.resource-card h3 {
+    margin: 0 0 9px;
+
+    color: #e2dbce;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 19px;
+
+    font-weight: 500;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.resource-description {
+    min-height: 43px;
+
+    margin: 0 0 17px;
+
+    color: #9ba6b2;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   META
+   ========================================================= */
+
+.resource-meta {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    color: #778390;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.resource-divider {
+    height: 1px;
+
+    margin: 16px 0;
+
+    background:
+        linear-gradient(90deg,
+            #344251,
+            transparent);
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.resource-actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+}
+
+.resource-actions button {
+    padding: 8px 6px;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* Preview */
+
+.preview-resource-btn {
+    background: transparent;
+
+    border: 1px solid #405264;
+
+    color: #9ba9b6;
+}
+
+.preview-resource-btn:hover {
+    color: #d1ad51;
+
+    border-color: #766234;
+
+    background: #111d29;
+}
+
+
+/* Download */
+
+.download-resource-btn {
+    background: #a98739;
+
+    border: 1px solid #c0a04b;
+
+    color: #0a1118;
+
+    font-weight: 600;
+}
+
+.download-resource-btn:hover {
+    background: #c1a14b;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.resource-empty {
+    padding: 70px 20px;
+
+    text-align: center;
+
+    background: #0a1522;
+
+    border: 1px solid #293847;
+}
+
+.empty-icon {
+    margin-bottom: 10px;
+
+    font-size: 34px;
+}
+
+.resource-empty h3 {
+    margin: 0 0 7px;
+
+    color: #c7a64d;
+
+    font-family: Georgia, serif;
+
+    font-weight: 500;
+}
+
+.resource-empty p {
+    margin: 0;
+
+    color: #717d8a;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.resources-footer {
+    padding: 28px 20px;
+
+    text-align: center;
+
+    background: #060c14;
+
+    border-top: 1px solid #202d3b;
+}
+
+.resources-footer h3 {
+    margin: 0 0 5px;
+
+    color: #b8943d;
+
+    font-family: Georgia, serif;
+
+    font-weight: 500;
+}
+
+.resources-footer p {
+    margin: 0;
+
+    color: #667381;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .resource-search {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .resource-search-btn {
+        min-height: 38px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .resources-navbar {
+        padding: 0 18px;
+    }
+
+    .resources-container {
+        width: 92%;
+
+        padding-top: 30px;
+    }
+
+    .resources-header {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+
+        padding: 22px;
+    }
+
+    .resources-header h1 {
+        font-size: 27px;
+    }
+
+    .upload-resource-btn {
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+    .resource-search {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-result-info {
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+}

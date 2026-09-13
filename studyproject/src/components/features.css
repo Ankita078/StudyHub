@@ -1,0 +1,296 @@
+/* =========================================
+   FEATURES SECTION
+========================================= */
+
+.features-section {
+    width: 100%;
+    padding: 90px 6% 110px;
+
+    box-sizing: border-box;
+
+    background: #070f1b;
+}
+
+.features-container {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.features-heading {
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+.features-heading h2 {
+    margin: 0;
+
+    color: #e0b82f;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 58px;
+
+    font-weight: 700;
+
+    line-height: 1.1;
+
+    letter-spacing: 1px;
+}
+
+.features-heading p {
+    margin: 18px 0 0;
+
+    color: #d5d7dc;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 18px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   FEATURE GRID
+========================================= */
+
+.feature-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(6, 1fr);
+
+    gap: 22px;
+}
+
+
+/* First 3 cards */
+
+.feature-card:nth-child(1),
+.feature-card:nth-child(2),
+.feature-card:nth-child(3) {
+    grid-column: span 2;
+}
+
+
+/* Last 2 cards */
+
+.feature-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.feature-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+
+/* =========================================
+   FEATURE CARD
+========================================= */
+
+.feature-card {
+    min-height: 190px;
+
+    padding: 30px 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background: #091526;
+
+    border: 1px solid #29425d;
+
+    border-radius: 18px;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    color: inherit;
+
+    font-family: Arial, sans-serif;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(224, 184, 47, 0.65);
+
+    background: #0c1a2d;
+}
+
+
+/* =========================================
+   ICON
+========================================= */
+
+.feature-icon {
+    font-size: 32px;
+
+    margin-bottom: 15px;
+
+    line-height: 1;
+}
+
+
+/* =========================================
+   CARD TITLE
+========================================= */
+
+.feature-card h3 {
+    margin: 0;
+
+    color: #f2f2f2;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   CARD DESCRIPTION
+========================================= */
+
+.feature-card p {
+    margin: 10px 0 0;
+
+    color: #aeb6c1;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    max-width: 220px;
+}
+
+/* =========================================
+   ASSIGNMENT BUTTONS
+========================================= */
+
+.assignment-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+    width: 100%;
+
+    justify-content: center;
+}
+
+
+.assignment-buttons button {
+    padding: 9px 14px;
+
+    border: 1px solid rgba(224, 184, 47, 0.55);
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    color: #091526;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+
+.assignment-buttons button:hover {
+    background: transparent;
+
+    color: #ffffff;
+
+    border-color: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 18px;
+    }
+
+    .feature-card:nth-child(1),
+    .feature-card:nth-child(2),
+    .feature-card:nth-child(3),
+    .feature-card:nth-child(4),
+    .feature-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .features-section {
+        padding: 70px 20px 90px;
+    }
+
+    .features-heading {
+        margin-bottom: 40px;
+    }
+
+    .features-heading h2 {
+        font-size: 44px;
+    }
+
+    .features-heading p {
+        font-size: 16px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+    }
+
+    .feature-card {
+        min-height: 175px;
+    }
+
+}

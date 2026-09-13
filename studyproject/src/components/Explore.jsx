@@ -1,26 +1,33 @@
 import { useNavigate } from "react-router-dom";
+
+import studyRoomImg from "../assets/studyRoomImg.jpg";
+import dailyQuest from "../assets/dailyQuest.png";
+import houseCupHogwarts from "../assets/houseCupHogwarts.png";
+
+
 function Explore() {
     const navigate = useNavigate();
+
     return (
         <section id="explore" className="explore">
 
             <div className="section-heading">
-
                 <h2>Explore Hogwarts</h2>
 
-                <p>Choose your next destination.</p>
-
+                <p>
+                    Choose your next destination.
+                </p>
             </div>
 
 
             <div className="explore-grid">
 
-                {/* Card 1 */}
+                {/* Common Room */}
 
                 <div className="card">
 
                     <img
-                        src="image/study room.jpg"
+                        src={studyRoomImg}
                         className="imageforexplore"
                         alt="Study Room"
                     />
@@ -32,27 +39,27 @@ function Explore() {
                         <p>
                             Join your house and study together.
                         </p>
+
                         <button
-                            onClick={() => navigate("/ravenclaw")}
                             type="button"
+                            onClick={() => navigate("/join-room")}
                         >
                             Enter
                         </button>
-
 
                     </div>
 
                 </div>
 
 
-                {/* Card 2 */}
+                {/* Daily Quests */}
 
                 <div className="card">
 
                     <img
-                        src="image/book.jpg"
+                        src={dailyQuest}
                         className="imageforexplore"
-                        alt="Book"
+                        alt="Books"
                     />
 
                     <div className="card-content">
@@ -63,19 +70,24 @@ function Explore() {
                             Complete magical study challenges.
                         </p>
 
-                        <button>Start</button>
+                        <button
+                            type="button"
+                            onClick={() => navigate("/tasks")}
+                        >
+                            Begin Quest
+                        </button>
 
                     </div>
 
                 </div>
 
 
-                {/* Card 3 */}
+                {/* House Cup */}
 
                 <div className="card">
 
                     <img
-                        src="image/housecup.jpg"
+                        src={houseCupHogwarts}
                         className="imageforexplore"
                         alt="House Cup"
                     />
@@ -88,7 +100,12 @@ function Explore() {
                             Compete and earn house points.
                         </p>
 
-                        <button>View</button>
+                        <button
+                            type="button"
+                            onClick={() => navigate("/leaderboard")}
+                        >
+                            View
+                        </button>
 
                     </div>
 
@@ -101,3 +118,4 @@ function Explore() {
 }
 
 export default Explore;
+

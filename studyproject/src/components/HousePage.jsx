@@ -1,8 +1,23 @@
-
 import "../ravenclaw.css";
 import "../gryffindor.css";
+import "../slytherin.css";
+import "../hufflepuff.css";
+
+import harryImg from "../assets/harryimg.jpg";
+import hermioneImg from "../assets/hermioneimg.jpg";
+
+import privateroom from "../assets/privateroom.png";
+import commonroom from "../assets/commonroom.png";
+
 import houseData from "./data/houseData";
 import { useParams, useNavigate } from "react-router-dom";
+
+import {
+    getCurrentUser,
+    getCurrentUserStudyHours,
+    getHouseStudyHours
+} from "../utils/userUtils";
+
 
 function HousePage() {
 
@@ -12,57 +27,143 @@ function HousePage() {
 
     const house = houseData[houseName];
 
+    const user = getCurrentUser();
+
+    const profileImage =
+        user?.gender === "female"
+            ? hermioneImg
+            : harryImg;
+
+    const userStudyHours = getCurrentUserStudyHours();
+
+    const houseStudyHours = getHouseStudyHours(houseName);
+
+
+    // Count users currently registered in this house
+    const users =
+        JSON.parse(
+            localStorage.getItem("studyhubUsers")
+        ) || [];
+
+    const houseMembers = users.filter(
+        (member) =>
+            member.house?.toLowerCase() ===
+            houseName?.toLowerCase()
+    );
+
+    const wizardsOnline = houseMembers.length;
+
+
+    const formatStudyTime = (hours) => {
+
+        const totalSeconds =
+            Math.round(hours * 3600);
+
+        const hoursPart =
+            Math.floor(totalSeconds / 3600);
+
+        const minutesPart =
+            Math.floor(
+                (totalSeconds % 3600) / 60
+            );
+
+        const secondsPart =
+            totalSeconds % 60;
+
+
+        if (hoursPart > 0) {
+
+            return `${hoursPart} hr ${minutesPart} min`;
+
+        }
+
+
+        if (minutesPart > 0) {
+
+            return `${minutesPart} min ${secondsPart} sec`;
+
+        }
+
+
+        return `${secondsPart} sec`;
+    };
+
+
     return (
+
         <div className={`house-page ${house.theme}`}>
+
 
             {/* ================= NAVBAR ================= */}
 
             <nav className="navbar">
 
                 <div className="logo">
+
                     <h2>StudyHub</h2>
+
                 </div>
 
+
                 <ul className="nav-links">
+
+                    <li>
+
+                        <a
+                            href="#"
+                            onClick={(e) => {
+
+                                e.preventDefault();
+
+                                navigate("/");
+
+                            }}
+                        >
+                            Dashboard
+                        </a>
+
+                    </li>
+
 
                     <li>
                         <a
                             href="#"
                             onClick={(e) => {
                                 e.preventDefault();
-                                navigate("/");
+                                navigate("/leaderboard");
                             }}
                         >
-                            Dashboard
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#">
                             Leaderboard
                         </a>
                     </li>
 
+
                     <li>
+
                         <a href="#">
                             Settings
                         </a>
+
                     </li>
 
                 </ul>
 
+
                 <div className="profile">
 
                     <img
-                        src="/avatar.jpg"
+                        src={profileImage}
                         alt="Profile"
                     />
 
-                    <span>Ankita</span>
+                    <span>
+                        {user?.name || "Young Wizard"}
+                    </span>
 
                 </div>
 
             </nav>
+
 
 
             {/* ================= HERO ================= */}
@@ -70,23 +171,21 @@ function HousePage() {
             <section
                 className="hero"
                 style={{
-                    backgroundImage: `url(${house.heroImage})`
+                    backgroundImage:
+                        `url(${house.heroImage})`
                 }}
             >
 
                 <div className="hero-overlay"></div>
 
+
                 <div className="hero-content">
 
-                    <img
-                        src={house.logo}
-                        className="house-logo"
-                        alt={house.name}
-                    />
 
                     <h1>
                         {house.name} Common Room
                     </h1>
+
 
                     <p>
                         {house.quote}
@@ -97,19 +196,25 @@ function HousePage() {
             </section>
 
 
+
             {/* ================= PROFILE ================= */}
 
             <section className="profile-section">
 
                 <div className="profile-card">
 
+
                     <div className="profile-left">
 
                         <h2>
-                            Welcome Back, Ankita
+                            {user
+                                ? user.name
+                                : "Young Wizard"}
                         </h2>
 
                         <div className="stats">
+
+                            {/* HOUSE */}
 
                             <div className="stat">
 
@@ -124,6 +229,8 @@ function HousePage() {
                             </div>
 
 
+                            {/* HOUSE POINTS */}
+
                             <div className="stat">
 
                                 <h4>
@@ -131,11 +238,13 @@ function HousePage() {
                                 </h4>
 
                                 <p>
-                                    1250
+                                    {user?.points || 0}
                                 </p>
 
                             </div>
 
+
+                            {/* WIZARDS ONLINE */}
 
                             <div className="stat">
 
@@ -144,21 +253,36 @@ function HousePage() {
                                 </h4>
 
                                 <p>
-                                    18
+                                    {wizardsOnline}
+                                </p>
+
+                            </div>
+
+
+                            {/* HOUSE STUDY HOURS */}
+
+                            <div className="stat">
+
+                                <h4>
+                                    House Study Hours
+                                </h4>
+
+                                <p>
+                                    {formatStudyTime(houseStudyHours)}
                                 </p>
 
                             </div>
 
                         </div>
-
                     </div>
+
 
 
                     <div className="profile-right">
 
                         <img
-                            src={house.profileImage}
-                            alt={`${house.name} Common Room`}
+                            src={profileImage}
+                            alt="Wizard Profile"
                         />
 
                     </div>
@@ -168,6 +292,8 @@ function HousePage() {
             </section>
 
 
+
+
             {/* ================= JOURNEY ================= */}
 
             <section className="journey">
@@ -175,6 +301,7 @@ function HousePage() {
                 <h2>
                     Choose Your Journey
                 </h2>
+
 
                 <div className="journey-grid">
 
@@ -188,8 +315,8 @@ function HousePage() {
                             <div className="card-icon">
 
                                 <img
-                                    src="/gryffindorstudychamber.png"
-                                    alt="Study"
+                                    src={privateroom}
+                                    alt="private study room"
                                 />
 
                             </div>
@@ -210,11 +337,16 @@ function HousePage() {
                         </div>
 
 
-                        <button>
+                        <button
+                            onClick={() =>
+                                navigate("/private-room")
+                            }
+                        >
                             Enter Chamber
                         </button>
 
                     </div>
+
 
 
                     {/* OPEN COMMON ROOM */}
@@ -226,7 +358,7 @@ function HousePage() {
                             <div className="card-icon">
 
                                 <img
-                                    src="/commonroomlogo.png"
+                                    src={commonroom}
                                     alt="Common Room"
                                 />
 
@@ -248,11 +380,16 @@ function HousePage() {
                         </div>
 
 
-                        <button>
+                        <button
+                            onClick={() =>
+                                navigate("/create-room")
+                            }
+                        >
                             Create Room
                         </button>
 
                     </div>
+
 
 
                     {/* JOIN COMMON ROOM */}
@@ -264,7 +401,7 @@ function HousePage() {
                             <div className="card-icon">
 
                                 <img
-                                    src="/joincommonroom.png"
+                                    src={commonroom}
                                     alt="Join Room"
                                 />
 
@@ -286,138 +423,156 @@ function HousePage() {
                         </div>
 
 
-                        <button>
+                        <button
+                            onClick={() =>
+                                navigate("/join-room")
+                            }
+                        >
                             View Rooms
                         </button>
 
                     </div>
 
-                </div>
-
-            </section>
-
-
-            {/* ================= ACTIVE ROOMS ================= */}
-
-            <section className="rooms">
-
-                <h2>
-                    Active Common Rooms
-                </h2>
-
-                <div className="rooms-grid">
-
-
-                    {/* ROOM 1 */}
-
-                    <div className="room-card">
-
-                        <h3>
-                            Java Full Stack
-                        </h3>
-
-                        <p>
-                            <strong>
-                                Host:
-                            </strong>{" "}
-                            Ankita
-                        </p>
-
-                        <p>
-                            <strong>
-                                Members:
-                            </strong>{" "}
-                            3 / 6
-                        </p>
-
-                        <p>
-                            <strong>
-                                Pomodoro:
-                            </strong>{" "}
-                            18:24
-                        </p>
-
-                        <button>
-                            Join Room
-                        </button>
-
-                    </div>
-
-
-                    {/* ROOM 2 */}
-
-                    <div className="room-card">
-
-                        <h3>
-                            React Revision
-                        </h3>
-
-                        <p>
-                            <strong>
-                                Host:
-                            </strong>{" "}
-                            Rahul
-                        </p>
-
-                        <p>
-                            <strong>
-                                Members:
-                            </strong>{" "}
-                            5 / 8
-                        </p>
-
-                        <p>
-                            <strong>
-                                Pomodoro:
-                            </strong>{" "}
-                            09:48
-                        </p>
-
-                        <button>
-                            Join Room
-                        </button>
-
-                    </div>
-
-
-                    {/* ROOM 3 */}
-
-                    <div className="room-card">
-
-                        <h3>
-                            DSA Practice
-                        </h3>
-
-                        <p>
-                            <strong>
-                                Host:
-                            </strong>{" "}
-                            Luna
-                        </p>
-
-                        <p>
-                            <strong>
-                                Members:
-                            </strong>{" "}
-                            2 / 5
-                        </p>
-
-                        <p>
-                            <strong>
-                                Pomodoro:
-                            </strong>{" "}
-                            22:10
-                        </p>
-
-                        <button>
-                            Join Room
-                        </button>
-
-                    </div>
 
                 </div>
 
             </section>
+
+
+
+            {/* ================= STUDY HUB ACTIONS ================= */}
+
+            <section className="house-actions">
+
+                <div className="house-actions-heading">
+
+                    <h2>
+                        Choose Your Journey
+                    </h2>
+
+                    <p>
+                        Explore, learn and grow — all in one place.
+                    </p>
+
+                </div>
+
+
+                <div className="house-actions-grid">
+
+
+                    {/* RESOURCES */}
+
+                    <div className="house-action-card">
+
+                        <div className="house-action-icon">
+                            📖
+                        </div>
+
+
+                        <h3>
+                            Resources
+                        </h3>
+
+
+                        <p>
+                            Access and share notes, PDFs, links and
+                            other useful study material with the community.
+                        </p>
+
+
+                        <button
+                            onClick={() =>
+                                navigate("/resources")
+                            }
+                        >
+                            Explore Resources
+                        </button>
+
+                    </div>
+
+
+
+                    {/* ASSIGNMENTS */}
+
+                    <div className="house-action-card">
+
+                        <div className="house-action-icon">
+                            📝
+                        </div>
+
+
+                        <h3>
+                            Assignments
+                        </h3>
+
+
+                        <p>
+                            Host new assignments or upload submissions
+                            for assignments shared by other students.
+                        </p>
+
+
+                        <div className="assignment-buttons">
+
+                            <button
+                                onClick={() =>
+                                    navigate("/host-assignments")
+                                }
+                            >
+                                Host Assignment
+                            </button>
+
+
+                            <button
+                                className="secondary-action-btn"
+                                onClick={() =>
+                                    navigate("/assignments")
+                                }
+                            >
+                                View & Upload
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    {/* TASKS */}
+
+                    <div className="house-action-card">
+
+                        <div className="house-action-icon">
+                            ✅
+                        </div>
+
+
+                        <h3>
+                            Tasks
+                        </h3>
+
+
+                        <p>
+                            Plan your study tasks, set goals and
+                            stay consistent with your daily progress.
+                        </p>
+
+
+                        <button
+                            onClick={() =>
+                                navigate("/tasks")
+                            }
+                        >
+                            Manage Tasks
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
 
 
             {/* ================= FOOTER ================= */}
@@ -464,8 +619,11 @@ function HousePage() {
 
             </footer>
 
+
         </div>
+
     );
 }
+
 
 export default HousePage;

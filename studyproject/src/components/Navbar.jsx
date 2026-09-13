@@ -1,4 +1,21 @@
+import { useNavigate } from "react-router-dom";
+import {
+    getCurrentUser,
+    logoutUser
+} from "../utils/userUtils";
+
 function Navbar() {
+
+    const navigate = useNavigate();
+    const user = getCurrentUser();
+
+    const handleLogout = () => {
+
+        logoutUser();
+
+        navigate("/");
+    };
+
     return (
         <header>
             <nav className="navbar">
@@ -29,9 +46,42 @@ function Navbar() {
 
                 <div className="nav-buttons">
 
-                    <a href="#">Login</a>
+                    {user ? (
+                        <>
+                            <span className="nav-user">
+                                {user.name}
+                            </span>
 
-                    <a href="#">Sign Up</a>
+                            <button
+                                className="nav-logout"
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <a
+                                href="/StudyHub/login"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    navigate("/login");
+                                }}
+                            >
+                                Login
+                            </a>
+
+                            <a
+                                href="/StudyHub/signup"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    navigate("/signup");
+                                }}
+                            >
+                                Sign Up
+                            </a>
+                        </>
+                    )}
 
                 </div>
 

@@ -264,17 +264,19 @@ body {
 }
 
 /* ================= PROFILE ================= */
+/* ================= PROFILE SECTION ================= */
 
-.profile-section {
+.house-page.ravenclaw .profile-section {
     margin-top: -90px;
-
     position: relative;
     z-index: 5;
 }
 
-.profile-card {
-    width: 90%;
 
+/* ================= PROFILE CARD ================= */
+
+.house-page.ravenclaw .profile-card {
+    width: 90%;
     margin: auto;
 
     background: rgba(8, 20, 38, 0.97);
@@ -295,7 +297,10 @@ body {
     padding: 25px 40px;
 }
 
-.profile-left h2 {
+
+/* ================= PROFILE LEFT ================= */
+
+.house-page.ravenclaw .profile-left h2 {
     font-family: 'Cinzel', serif;
 
     color: #a9d6ff;
@@ -303,7 +308,10 @@ body {
     margin-bottom: 30px;
 }
 
-.stats {
+
+/* ================= STATS ================= */
+
+.house-page.ravenclaw .stats {
     display: flex;
 
     gap: 70px;
@@ -311,24 +319,60 @@ body {
     align-items: center;
 }
 
-.stat h4 {
+
+/* ================= NORMAL STATS ================= */
+
+.house-page.ravenclaw .stat h4 {
     color: #8fa8c2;
 
     margin-bottom: 8px;
 }
 
-.stat p {
+.house-page.ravenclaw .stat p {
     font-size: 22px;
 
     color: white;
 }
 
-.profile-right {
+
+/* ================= HOUSE STUDY HOURS ================= */
+
+.house-page.ravenclaw .profile-card>.stat {
+    padding: 18px 25px;
+
+    border-left: 2px solid #78bfff;
+
+    background: rgba(19, 47, 75, 0.45);
+
+    border-radius: 10px;
+}
+
+.house-page.ravenclaw .profile-card>.stat h4 {
+    color: #b8dcff;
+
+    font-family: 'Cinzel', serif;
+
+    margin-bottom: 8px;
+}
+
+.house-page.ravenclaw .profile-card>.stat p {
+    color: #ffffff;
+
+    font-size: 20px;
+
+    font-weight: 600;
+}
+
+
+/* ================= PROFILE IMAGE ================= */
+
+.house-page.ravenclaw .profile-right {
     width: 20%;
 }
 
-.profile-right img {
+.house-page.ravenclaw .profile-right img {
     width: 100%;
+
     height: 120px;
 
     object-fit: cover;
@@ -336,6 +380,47 @@ body {
     border-radius: 15px;
 
     border: 1px solid rgba(140, 200, 255, 0.3);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .house-page.ravenclaw .profile-card {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .house-page.ravenclaw .stats {
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .house-page.ravenclaw .profile-right {
+        width: 50%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .house-page.ravenclaw .profile-card {
+        width: 88%;
+        padding: 25px 20px;
+    }
+
+    .house-page.ravenclaw .stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .house-page.ravenclaw .profile-right {
+        width: 80%;
+    }
+
 }
 
 /* ================= JOURNEY ================= */
@@ -465,29 +550,24 @@ body {
 
 /* ICON */
 
-.house-page .journey-card .card-icon {
+.house-page.ravenclaw .journey-card .card-icon {
+
     width: 90px;
     height: 90px;
-
     flex-shrink: 0;
 
     border-radius: 50%;
 
     overflow: hidden;
 
-    border: 2px solid #8bc8ff;
+    border: 2px solid #d4af37;
 
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    background: #0a1c31;
+    background: #210303;
 }
 
 
-.house-page .journey-card .card-icon img {
+.house-page.ravenclaw .journey-card .card-icon img {
+
     width: 100%;
     height: 100%;
 
@@ -632,18 +712,25 @@ body {
 }
 
 /* =========================================
-   RAVENCLAW - ACTIVE COMMON ROOMS
+   RAVENCLAW - HOUSE ACTIONS
 ========================================= */
 
-.house-page .rooms {
-    padding: 90px 7%;
+.house-page .house-actions {
+    padding: 90px 7% 110px;
 
     background: #06101f;
 
     text-align: center;
 }
 
-.house-page .rooms>h2 {
+
+/* ================= HEADING ================= */
+
+.house-page .house-actions-heading {
+    margin-bottom: 60px;
+}
+
+.house-page .house-actions-heading h2 {
     font-family: 'Cinzel', serif;
 
     font-size: clamp(38px, 5vw, 60px);
@@ -652,15 +739,23 @@ body {
 
     color: #b8dcff;
 
-    margin-bottom: 60px;
+    margin: 0 0 15px;
 
     letter-spacing: 2px;
 }
 
+.house-page .house-actions-heading p {
+    color: #c7d8e8;
 
-/* ROOMS GRID */
+    font-size: 16px;
 
-.house-page .rooms-grid {
+    margin: 0;
+}
+
+
+/* ================= GRID ================= */
+
+.house-page .house-actions-grid {
     max-width: 1250px;
 
     margin: 0 auto;
@@ -673,12 +768,22 @@ body {
 }
 
 
-/* ROOM CARD */
+/* ================= ACTION CARD ================= */
 
-.house-page .room-card {
-    padding: 32px;
+.house-page .house-action-card {
+    min-height: 350px;
 
-    text-align: left;
+    padding: 35px 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    text-align: center;
 
     background: linear-gradient(145deg,
             #132f4b,
@@ -691,52 +796,78 @@ body {
     transition: 0.3s ease;
 }
 
-.house-page .room-card:hover {
-    transform: translateY(-6px);
+.house-page .house-action-card:hover {
+    transform: translateY(-8px);
 
     border-color: #78bfff;
 
     box-shadow:
-        0 12px 30px rgba(70, 150, 220, 0.18);
+        0 15px 35px rgba(70, 150, 220, 0.20);
 }
 
 
-/* ROOM TITLE */
+/* ================= ICON ================= */
 
-.house-page .room-card h3 {
+.house-page .house-action-icon {
+    width: 82px;
+
+    height: 82px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 25px;
+
+    border-radius: 50%;
+
+    background: #071727;
+
+    border: 2px solid #78bfff;
+
+    font-size: 40px;
+
+    box-shadow:
+        0 0 18px rgba(120, 191, 255, 0.10);
+}
+
+
+/* ================= TITLE ================= */
+
+.house-page .house-action-card h3 {
     font-family: 'Cinzel', serif;
 
-    font-size: 23px;
+    font-size: 24px;
 
     color: #ffffff;
 
-    margin-bottom: 22px;
+    margin: 0 0 15px;
 }
 
 
-/* ROOM DETAILS */
+/* ================= DESCRIPTION ================= */
 
-.house-page .room-card p {
+.house-page .house-action-card p {
+    max-width: 340px;
+
     color: #c7d8e8;
 
     font-size: 15px;
 
     line-height: 1.7;
 
-    margin: 8px 0;
-}
-
-.house-page .room-card strong {
-    color: #8fcaff;
+    margin: 0 0 30px;
 }
 
 
-/* JOIN ROOM BUTTON */
+/* ================= MAIN BUTTON ================= */
 
-.house-page .room-card button {
+.house-page .house-action-card>button {
     width: 100%;
 
-    margin-top: 22px;
+    margin-top: auto;
 
     padding: 13px 20px;
 
@@ -761,7 +892,7 @@ body {
     transition: 0.3s ease;
 }
 
-.house-page .room-card button:hover {
+.house-page .house-action-card>button:hover {
     background: #78bfff;
 
     color: #06101f;
@@ -773,11 +904,78 @@ body {
 }
 
 
-/* TABLET */
+/* ================= ASSIGNMENT BUTTONS ================= */
+
+.house-page .assignment-buttons {
+    width: 100%;
+
+    margin-top: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.house-page .assignment-buttons button {
+    width: 100%;
+
+    padding: 12px 20px;
+
+    border: 1px solid #78bfff;
+
+    border-radius: 30px;
+
+    background: linear-gradient(135deg,
+            #397eb7,
+            #5b9ed4);
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.house-page .assignment-buttons button:hover {
+    background: #78bfff;
+
+    color: #06101f;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(120, 191, 255, 0.25);
+}
+
+
+/* SECONDARY BUTTON */
+
+.house-page .assignment-buttons .secondary-action-btn {
+    background: transparent;
+
+    color: #b8dcff;
+}
+
+.house-page .assignment-buttons .secondary-action-btn:hover {
+    background: rgba(120, 191, 255, 0.10);
+
+    color: #ffffff;
+}
+
+
+/* ================= TABLET ================= */
 
 @media (max-width: 950px) {
 
-    .house-page .rooms-grid {
+    .house-page .house-actions-grid {
         grid-template-columns: 1fr;
 
         max-width: 600px;
@@ -786,22 +984,20 @@ body {
 }
 
 
-/* MOBILE */
+/* ================= MOBILE ================= */
 
 @media (max-width: 600px) {
 
-    .house-page .rooms {
+    .house-page .house-actions {
         padding: 70px 20px;
     }
 
-    .house-page .rooms>h2 {
+    .house-page .house-actions-heading h2 {
         font-size: 38px;
-
-        margin-bottom: 40px;
     }
 
-    .house-page .room-card {
-        padding: 25px;
+    .house-page .house-action-card {
+        padding: 30px 25px;
     }
 
 }

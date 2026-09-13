@@ -1,0 +1,435 @@
+/* =========================================
+   CREATE ROOM
+========================================= */
+
+.create-room-container {
+    min-height: calc(100vh - 70px);
+    padding: 70px 20px 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(circle at top,
+            rgba(212, 175, 55, 0.08),
+            transparent 45%),
+        #07111f;
+}
+
+
+/* =========================================
+   CREATE ROOM CARD
+========================================= */
+
+.create-room-card {
+    width: 100%;
+    max-width: 720px;
+    padding: 45px 50px;
+    box-sizing: border-box;
+
+    background: #0b1929;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   ROOM LABEL
+========================================= */
+
+.room-label {
+    margin: 0 0 12px;
+
+    color: #d4af37;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.create-room-card h1 {
+    margin: 0 0 12px;
+
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 42px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.room-subtitle {
+    margin: 0 0 32px;
+
+    color: #b8c1cc;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.room-error {
+    margin-bottom: 24px;
+    padding: 12px 15px;
+
+    background: rgba(150, 20, 20, 0.15);
+    border: 1px solid rgba(220, 70, 70, 0.35);
+    border-radius: 10px;
+
+    color: #ffb5b5;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.create-room-form {
+    width: 100%;
+}
+
+
+/* =========================================
+   FORM FIELD
+========================================= */
+
+.room-field {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.room-field label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #e4e7eb;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   INPUT / TEXTAREA / SELECT
+========================================= */
+
+.room-field input,
+.room-field textarea,
+.room-field select {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    background: #07111f;
+    border: 1px solid #29425d;
+    border-radius: 9px;
+
+    outline: none;
+
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.room-field input {
+    height: 46px;
+}
+
+
+/* =========================================
+   TEXTAREA
+========================================= */
+
+.room-field textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   SELECT
+========================================= */
+
+.room-field select {
+    height: 46px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+.room-field input::placeholder,
+.room-field textarea::placeholder {
+    color: #6f7d8c;
+}
+
+
+/* =========================================
+   FOCUS
+========================================= */
+
+.room-field input:focus,
+.room-field textarea:focus,
+.room-field select:focus {
+    border-color: #d4af37;
+
+    box-shadow:
+        0 0 0 2px rgba(212, 175, 55, 0.08);
+}
+
+
+/* =========================================
+   SELECT OPTIONS
+========================================= */
+
+.room-field select option {
+    background: #0b1929;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   CREATE BUTTON
+========================================= */
+
+.create-room-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px 20px;
+
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+
+    background: #d4af37;
+    color: #07111f;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.create-room-btn:hover {
+    background: transparent;
+    color: #d4af37;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 22px rgba(212, 175, 55, 0.12);
+}
+
+.create-room-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.study-navbar {
+    width: 100%;
+    min-height: 70px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+
+    background: #050d18;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+
+/* LOGO */
+
+.study-logo {
+    color: #d4af37;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* NAV LINKS */
+
+.study-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.study-nav-links button {
+    padding: 9px 16px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    color: #cbd2da;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.study-nav-links button:hover {
+    color: #d4af37;
+    border-color: rgba(212, 175, 55, 0.3);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.study-footer {
+    padding: 30px 20px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: #050d18;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.study-footer p {
+    margin: 0;
+
+    color: #7f8b99;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .study-navbar {
+        padding: 0 20px;
+    }
+
+    .study-nav-links {
+        gap: 5px;
+    }
+
+    .create-room-container {
+        padding: 45px 18px 60px;
+    }
+
+    .create-room-card {
+        padding: 35px 28px;
+    }
+
+    .create-room-card h1 {
+        font-size: 34px;
+    }
+}
+
+
+@media (max-width: 560px) {
+
+    .study-navbar {
+        min-height: auto;
+        padding: 18px 20px;
+
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .study-nav-links {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .study-nav-links button {
+        font-size: 13px;
+        padding: 8px 13px;
+    }
+
+    .create-room-container {
+        padding: 30px 14px 50px;
+    }
+
+    .create-room-card {
+        padding: 28px 20px;
+        border-radius: 14px;
+    }
+
+    .room-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .create-room-card h1 {
+        font-size: 29px;
+    }
+
+    .room-subtitle {
+        font-size: 14px;
+    }
+
+    .room-field {
+        margin-bottom: 18px;
+    }
+}

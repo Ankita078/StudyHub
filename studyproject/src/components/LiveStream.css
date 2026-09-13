@@ -1,0 +1,885 @@
+/* =========================================
+   LIVE STREAM WRAPPER
+========================================= */
+
+.live-stream-wrapper {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+
+    position: relative;
+}
+
+
+/* =========================================
+   VIDEO CONTAINER
+========================================= */
+
+.live-stream-video {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background: #070b18;
+
+    border: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+
+/* =========================================
+   VIDEO GRID
+========================================= */
+
+.live-video-grid {
+    width: 100%;
+    height: 100%;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+
+    display: grid;
+
+    gap: 10px;
+
+    /*
+       Number of columns automatically
+       changes according to number of users.
+    */
+    grid-template-columns: repeat(auto-fit,
+            minmax(180px, 1fr));
+
+    grid-auto-rows: minmax(120px, 1fr);
+}
+
+
+/* =========================================
+   VIDEO TILE
+========================================= */
+
+.live-video-tile {
+    position: relative;
+
+    overflow: hidden;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(145deg,
+            #18213d,
+            #0a0f20);
+
+    border: 1px solid rgba(212, 175, 55, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.live-video-tile:hover {
+    border-color:
+        rgba(212, 175, 55, 0.65);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================
+   VIDEO CONTENT
+========================================= */
+
+.live-video-content {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    text-align: center;
+
+    color: #ffffff;
+}
+
+
+.live-avatar {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(212, 175, 55, 0.12);
+
+    border: 2px solid rgba(212, 175, 55, 0.55);
+
+    color: #d4af37;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+.live-user-name {
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.live-host-badge {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #d4af37;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   PIN
+========================================= */
+
+.live-pin-btn {
+    position: absolute;
+
+    top: 9px;
+    right: 9px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    background:
+        rgba(0, 0, 0, 0.55);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transform: scale(0.85);
+
+    transition: all 0.2s ease;
+}
+
+
+.live-video-tile:hover .live-pin-btn {
+    opacity: 1;
+
+    transform: scale(1);
+}
+
+
+.live-pin-btn:hover {
+    border-color: #d4af37;
+
+    background:
+        rgba(212, 175, 55, 0.18);
+}
+
+
+/* =========================================
+   PINNED VIDEO
+========================================= */
+
+.live-video-grid.has-pinned-video {
+    grid-template-columns:
+        minmax(0, 3fr) minmax(130px, 1fr);
+
+    grid-template-rows:
+        repeat(2, minmax(0, 1fr));
+}
+
+
+.live-video-grid.has-pinned-video .live-pinned-tile {
+    grid-column: 1;
+
+    grid-row: 1 / 3;
+}
+
+
+/* =========================================
+   CAMERA STATUS
+========================================= */
+
+.live-camera-status {
+    position: absolute;
+
+    bottom: 8px;
+    left: 9px;
+
+    padding: 5px 8px;
+
+    border-radius: 6px;
+
+    background:
+        rgba(0, 0, 0, 0.65);
+
+    color: #dddddd;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.live-empty-state {
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    color: #aaa;
+}
+
+
+.live-empty-state>div {
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+
+.live-empty-state h3 {
+    margin: 0 0 6px;
+
+    color: #eeeeee;
+}
+
+
+.live-empty-state p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   SCREEN SHARE
+========================================= */
+
+.live-screen-share {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle,
+            rgba(212, 175, 55, 0.10),
+            transparent 60%);
+}
+
+
+.live-screen-icon {
+    font-size: 55px;
+
+    margin-bottom: 12px;
+}
+
+
+.live-screen-share h2 {
+    margin: 0 0 7px;
+
+    color: #ffffff;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+.live-screen-share p {
+    margin: 0;
+
+    color: #999fb1;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.live-stream-controls {
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 12px 0 2px;
+}
+
+
+.live-control {
+    min-width: 68px;
+
+    padding: 8px 11px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 3px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    color: #dddddd;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+.live-control:hover {
+    border-color:
+        rgba(212, 175, 55, 0.55);
+
+    color: #d4af37;
+
+    background:
+        rgba(212, 175, 55, 0.08);
+
+    transform: translateY(-1px);
+}
+
+
+.live-control span {
+    font-size: 16px;
+}
+
+
+.live-control small {
+    font-size: 10px;
+}
+
+
+.live-control-active {
+    border-color:
+        rgba(212, 175, 55, 0.65);
+
+    background:
+        rgba(212, 175, 55, 0.12);
+
+    color: #d4af37;
+}
+
+
+.live-control-off {
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   LEAVE
+========================================= */
+
+.live-leave-btn {
+    min-width: 78px;
+
+    padding: 10px 14px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(220, 70, 70, 0.4);
+
+    background:
+        rgba(190, 45, 45, 0.15);
+
+    color: #f2aaaa;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+.live-leave-btn:hover {
+    background:
+        rgba(190, 45, 45, 0.28);
+
+    border-color:
+        rgba(230, 80, 80, 0.7);
+}
+
+
+/* =========================================
+   FULLSCREEN
+========================================= */
+
+.live-stream-wrapper.live-fullscreen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    width: 100vw;
+    height: 100vh;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    background: #030611;
+}
+
+
+.live-fullscreen .live-stream-video {
+    flex: 1;
+
+    min-height: 0;
+
+    border-radius: 14px;
+}
+
+
+.live-fullscreen .live-video-grid {
+    padding: 14px;
+}
+
+
+/* =========================================
+   FULLSCREEN CHAT BUTTON
+========================================= */
+
+.live-chat-toggle {
+    position: absolute;
+
+    top: 16px;
+    right: 16px;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(212, 175, 55, 0.4);
+
+    background:
+        rgba(5, 9, 22, 0.88);
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    transition: all 0.2s ease;
+}
+
+
+.live-chat-toggle:hover {
+    border-color: #d4af37;
+
+    color: #d4af37;
+}
+
+
+/* =========================================
+   CHAT DRAWER
+========================================= */
+
+.live-chat-drawer {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 340px;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+        #0b101f;
+
+    border-left: 1px solid rgba(212, 175, 55, 0.2);
+
+    box-shadow:
+        -10px 0 30px rgba(0, 0, 0, 0.35);
+
+    z-index: 15;
+}
+
+
+/* CHAT HEADER */
+
+.live-chat-drawer-header {
+    height: 62px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 18px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+.live-chat-drawer-header div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #d4af37;
+}
+
+
+.live-chat-drawer-header button {
+    border: none;
+
+    background: transparent;
+
+    color: #aaa;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+
+/* CHAT MESSAGES */
+
+.live-chat-drawer-messages {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 14px;
+}
+
+
+.live-chat-message {
+    margin-bottom: 12px;
+
+    padding: 11px;
+
+    border-radius: 10px;
+
+    background:
+        #151b2b;
+}
+
+
+.live-chat-message>strong {
+    color: #d4af37;
+
+    font-size: 12px;
+}
+
+
+.live-chat-message p {
+    margin: 6px 0;
+
+    color: #eeeeee;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+}
+
+
+.live-chat-message p small {
+    color: #777;
+
+    font-size: 10px;
+}
+
+
+.live-message-bottom {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.live-message-bottom>small {
+    color: #666;
+
+    font-size: 9px;
+}
+
+
+.live-message-actions {
+    display: flex;
+
+    gap: 4px;
+}
+
+
+.live-message-actions button {
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    opacity: 0.7;
+}
+
+
+.live-message-actions button:hover {
+    opacity: 1;
+}
+
+
+/* EDIT */
+
+.live-edit-box input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin-top: 8px;
+
+    padding: 8px;
+
+    border-radius: 7px;
+
+    border: 1px solid rgba(212, 175, 55, 0.4);
+
+    background: #090e1b;
+
+    color: #ffffff;
+
+    outline: none;
+}
+
+
+.live-edit-box>div {
+    display: flex;
+
+    gap: 6px;
+
+    margin-top: 7px;
+}
+
+
+.live-edit-box button {
+    padding: 4px 8px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+/* CHAT INPUT */
+
+.live-chat-input {
+    display: flex;
+
+    gap: 7px;
+
+    padding: 12px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+.live-chat-input input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    border: 1px solid rgba(212, 175, 55, 0.35);
+
+    background: #080d1a;
+
+    color: #ffffff;
+
+    outline: none;
+}
+
+
+.live-chat-input button {
+    width: 40px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #d4af37;
+
+    color: #090d1b;
+
+    cursor: pointer;
+}
+
+
+.live-chat-empty {
+    padding: 30px 10px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .live-video-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .live-chat-drawer {
+        width: 300px;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .live-video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .live-stream-controls {
+        gap: 5px;
+    }
+
+    .live-control {
+        min-width: 55px;
+
+        padding: 7px 6px;
+    }
+
+    .live-control small {
+        font-size: 9px;
+    }
+
+    .live-leave-btn {
+        min-width: 62px;
+
+        padding: 9px 8px;
+    }
+
+    .live-chat-drawer {
+        width: 100%;
+    }
+
+}
+
+.main-video {
+    height: 520px !important;
+
+    padding: 0 !important;
+
+    overflow: visible !important;
+
+    background: transparent !important;
+}
+
+.main-video .live-stream-wrapper {
+    height: 100%;
+}
+
+.main-video .live-stream-video {
+    height: calc(100% - 58px);
+}

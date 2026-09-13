@@ -151,21 +151,20 @@ section {
 
 }
 
+
+
 /* ===========================
    HERO
 =========================== */
 
 .hero {
-
-    min-height: 70vh;
+    min-height: 85vh;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-
     background:
-
         url("C:\Users\ANKITA JHA\Desktop\studyprojectfinal\studyproject\src\assets\castlefinal.avif");
 
     background-size: cover;
@@ -174,7 +173,6 @@ section {
     text-align: center;
     padding: 80px 20px;
     margin: 80px 20px 15px;
-
 }
 
 .hero-content {
@@ -506,7 +504,7 @@ footer {
 
     text-align: center;
 
-    background: #050505;
+    background: #070f1b;
 
     border-top: 1px solid rgba(212, 175, 55, .2);
 
@@ -520,4 +518,33 @@ footer h3 {
 
     margin-bottom: 15px;
 
+}
+
+.nav-user {
+    color: #d4af37;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.nav-logout {
+    cursor: pointer;
+    border: none;
+    font: inherit;
+}
+
+.nav-logout {
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-logout:hover {
+    background: #d4af37;
+    color: #0b1a2a;
 }

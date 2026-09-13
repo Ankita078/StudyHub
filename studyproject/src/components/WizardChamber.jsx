@@ -1,11 +1,30 @@
+import "./profile.css";
+import dobbyHi from "../assets/dobbyHi.png";
+import harryImg from "../assets/harryimg.jpg";
+import hermioneImg from "../assets/hermioneimg.jpg";
+import { getCurrentUser } from "../utils/userUtils";
+
 function WizardChamber() {
 
+    const user = getCurrentUser();
+
+    const currentYear = new Date().getFullYear();
+
+    const wizardYear = user?.createdAt
+        ? currentYear - user.createdAt + 1
+        : 1;
+
+    const profileImage =
+        user?.gender === "female"
+            ? hermioneImg
+            : harryImg;
+
     return (
-        <section className="image">
+        <section className="wizard-profile-section">
 
-            <section id="wizard" className="wizard">
+            <div id="wizard" className="wizard-profile-container">
 
-                <div className="section-heading">
+                <div className="wizard-profile-heading">
 
                     <h2>Wizard's Chamber</h2>
 
@@ -13,26 +32,53 @@ function WizardChamber() {
 
                 </div>
 
-                <div className="profile-card">
+                <div className="wizard-profile-content">
 
-                    <div className="avatar">
+                    <div className="wizard-profile-card">
+
+                        <div className="wizard-avatar">
+
+                            <img
+                                src={profileImage}
+                                alt="Wizard Profile"
+                            />
+
+                        </div>
+
+                        <div className="wizard-profile-info">
+
+                            <h3>
+                                {user?.name || "Guest Wizard"}
+                            </h3>
+
+                            <p>
+                                House : {user?.house || "Not Assigned"}
+                            </p>
+
+                            <p>
+                                Year : {wizardYear} Year Wizard
+                            </p>
+
+                            <p>
+                                House Points : {user?.points || 0}
+                            </p>
+
+                        </div>
+
                     </div>
 
-                    <div className="profile-info">
+                    <div className="wizard-dobby">
 
-                        <h3>Ankita Jha</h3>
-
-                        <p>🦁 House : Gryffindor</p>
-
-                        <p>📚 Year : Fifth Year Wizard</p>
-
-                        <p>⭐ House Points : 1250</p>
+                        <img
+                            src={dobbyHi}
+                            alt="Dobby"
+                        />
 
                     </div>
 
                 </div>
 
-            </section>
+            </div>
 
         </section>
     );
