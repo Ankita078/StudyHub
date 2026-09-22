@@ -1,4 +1,4 @@
-import "./studyroom.css";
+
 import "./privateRoom.css";
 
 import { useEffect, useRef, useState } from "react";

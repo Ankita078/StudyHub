@@ -7,7 +7,7 @@
 }
 
 
-/* =====================================================
+/* /* =====================================================
    HEADER
    ===================================================== */
 
@@ -15,6 +15,313 @@
     margin-bottom: 10px;
 }
 
+/* =====================================================
+   PRIVATE ROOM NAVBAR
+===================================================== */
+
+.room-navbar {
+    width: 100% !important;
+    height: 70px !important;
+    padding: 0 42px !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: #071a2d !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
+
+    position: relative !important;
+    z-index: 50;
+
+    margin: 0 !important;
+}
+
+
+/* Logo */
+
+.room-logo {
+    width: 220px !important;
+    min-width: 220px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.room-logo h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #f3f3f3 !important;
+
+    font-family: "Poppins", sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 600 !important;
+
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+}
+
+
+/* Lightning */
+
+.room-logo h2::first-letter {
+    color: #d4af37;
+}
+
+
+/* Center Title */
+
+.room-title {
+    flex: 1 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.room-title span {
+    color: #d4af37 !important;
+
+    font-family: "Poppins", sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+
+    letter-spacing: 0.7px !important;
+    white-space: nowrap !important;
+}
+
+
+/* Leave Button */
+
+.leave-btn {
+    width: 120px !important;
+    height: 38px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    border-radius: 7px !important;
+
+    background: transparent !important;
+    color: #eeeeee !important;
+
+    font-family: "Poppins", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.leave-btn:hover {
+    background: rgba(212, 175, 55, 0.10) !important;
+    border-color: #d4af37 !important;
+    color: #d4af37 !important;
+}
+
+
+/* =====================================================
+   PRIVATE ROOM HEADER
+===================================================== */
+
+.room-header.private-room-header {
+    width: 100% !important;
+    min-height: 145px !important;
+
+    padding: 35px 42px 30px !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: #071a2d !important;
+
+    border-bottom: 1px solid rgba(212, 175, 55, 0.08) !important;
+
+    margin: 0 !important;
+}
+
+
+/* Header Text */
+
+.private-room-header>div:first-child {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* Main Heading */
+
+.private-room-header h1 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+
+    color: #f2f2f2 !important;
+
+    font-family: "Poppins", sans-serif !important;
+    font-size: 34px !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+
+    letter-spacing: -0.4px !important;
+}
+
+
+/* Description */
+
+.private-room-header .room-description {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: #9ba6b2 !important;
+
+    font-family: "Poppins", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+
+/* =====================================================
+   PRIVATE STATUS
+===================================================== */
+
+.private-room-header .room-status {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+
+    padding: 8px 15px !important;
+
+    border: 1px solid rgba(212, 175, 55, 0.20) !important;
+    border-radius: 20px !important;
+
+    background: rgba(212, 175, 55, 0.05) !important;
+
+    color: #d4af37 !important;
+
+    font-family: "Poppins", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+
+    white-space: nowrap !important;
+
+    margin: 0 !important;
+}
+
+
+/* Green Dot */
+
+.private-room-header .status-dot {
+    width: 7px !important;
+    height: 7px !important;
+
+    display: inline-block !important;
+
+    border-radius: 50% !important;
+
+    background: #4caf50 !important;
+
+    box-shadow: 0 0 7px rgba(76, 175, 80, 0.45);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .room-navbar {
+        height: auto !important;
+        min-height: 65px !important;
+
+        padding: 12px 20px !important;
+
+        gap: 15px !important;
+    }
+
+    .room-logo {
+        width: auto !important;
+        min-width: auto !important;
+    }
+
+    .room-logo h2 {
+        font-size: 18px !important;
+    }
+
+    .room-title span {
+        font-size: 14px !important;
+    }
+
+    .leave-btn {
+        width: 105px !important;
+        height: 35px !important;
+
+        font-size: 12px !important;
+    }
+
+    .room-header.private-room-header {
+        min-height: 130px !important;
+
+        padding: 28px 20px !important;
+    }
+
+    .private-room-header h1 {
+        font-size: 25px !important;
+    }
+
+    .private-room-header .room-description {
+        font-size: 13px !important;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .room-navbar {
+        flex-wrap: wrap !important;
+    }
+
+    .room-logo {
+        width: 50% !important;
+    }
+
+    .room-title {
+        order: 3 !important;
+        width: 100% !important;
+        flex: none !important;
+
+        padding-top: 5px !important;
+    }
+
+    .leave-btn {
+        margin-left: auto !important;
+    }
+
+    .room-header.private-room-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 18px !important;
+    }
+
+}
 
 /* =====================================================
    MAIN CONTENT
