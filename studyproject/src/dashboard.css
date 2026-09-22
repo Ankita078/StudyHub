@@ -165,8 +165,7 @@ section {
     align-items: center;
 
     background:
-        url("C:\Users\ANKITA JHA\Desktop\studyprojectfinal\studyproject\src\assets\castlefinal.avif");
-
+        url("./assets/castlefinal.avif");
     background-size: cover;
     background-position: center;
 
