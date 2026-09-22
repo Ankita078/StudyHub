@@ -36,8 +36,8 @@ function App() {
 
   return (
 
-    <BrowserRouter basename="/StudyHub">
 
+    <BrowserRouter>
       <Routes>
 
         {/* =================================
@@ -198,7 +198,7 @@ function App() {
 
       </Routes>
 
-    </BrowserRouter>
+    </BrowserRouter >
 
   );
 }
